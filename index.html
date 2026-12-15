@@ -102,11 +102,33 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 ul,ol{padding:0}
 a{color:var(--brand)}
 
+/* ---------- 도구 전환 바 (연말정산 ↔ 중개수수료) ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;gap:6px;
+  margin:0 -16px 0;padding:9px 16px;
+  background:rgba(243,245,250,.93);
+  backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid rgba(229,233,242,.9);
+}
+.toolbar a{
+  flex:1;text-align:center;text-decoration:none;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+  padding:9px 8px;border-radius:11px;
+  border:1.5px solid var(--line);background:#fff;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.toolbar a[aria-current="page"]{
+  background:var(--brand);border-color:var(--brand);color:#fff;
+  box-shadow:0 2px 8px rgba(47,91,255,.25);
+}
+
 /* ---------- hero ---------- */
 .hero{
   background:linear-gradient(160deg,#16264d 0%,#1d3a7a 55%,#2f5bff 100%);
   color:#fff;
-  margin:0 -16px 18px;
+  margin:16px -16px 18px;
   padding:30px 22px 34px;
   border-radius:0 0 26px 26px;
 }
@@ -388,6 +410,11 @@ footer a{color:#7f8aa3}
 </head>
 <body>
 <div class="wrap">
+
+  <nav class="toolbar" aria-label="계산기 전환">
+    <a href="/" aria-current="page">연말정산 계산기</a>
+    <a href="/brokerage/">부동산 중개수수료 계산기</a>
+  </nav>
 
   <header class="hero">
     <span class="eyebrow">2026년 귀속 · 2027년 2월 연말정산</span>
