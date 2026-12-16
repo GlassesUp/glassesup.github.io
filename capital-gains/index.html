@@ -1107,7 +1107,7 @@ function calcCapitalGains(input) {
     if (shortRate !== null) {
       candidates.push({
         key: 'short',
-        label: '단기 양도세율 ' + shortRate + '%',
+        label: (type === 'presale' ? '분양권 세율 ' + shortRate + '%' : '단기 양도세율 ' + shortRate + '%'),
         rate: shortRate,
         extra: 0,
         tax: Math.floor(base * shortRate / 100)
@@ -1445,7 +1445,7 @@ function calcCapitalGains(input) {
         rows += row('장기보유특별공제', '0원', { note: '다주택 중과 대상 — 공제 배제' });
       } else {
         rows += row('장기보유특별공제', minusMan(r.lthd), {
-          note: r.lthdRate > 0 ? (r.lthdTable + ' ' + r.lthdRate + '% (' + r.holdText + ' 보유' + (r.lthdTable === '표2' ? ' + ' + r.residenceText + ' 거주' : '') + ')') : '보유 3년 미만 — 공제 없음'
+          note: r.lthdRate > 0 ? (r.lthdTable + ' ' + r.lthdRate + '% (' + r.holdText + ' 보유' + (r.lthdTable === '표2' ? ' + ' + r.residenceText + ' 거주' : '') + ')') : (r.type === 'presale' ? '분양권은 공제 대상이 아닙니다' : '보유 3년 미만 — 공제 없음')
         });
       }
       rows += row('양도소득금액', manText(r.incomeAmount), { sum: true });
@@ -1507,7 +1507,7 @@ function calcCapitalGains(input) {
     } else if (r.lthdBlocked) {
       d += row('공제율', '중과 대상으로 배제');
     } else {
-      d += row('공제율', '보유 3년 미만 — 없음');
+      d += row('공제율', r.type === 'presale' ? '분양권 — 해당 없음' : '보유 3년 미만 — 없음');
     }
     d += row('장기보유특별공제액', minusWon(r.lthd));
     d += row('기본공제', minusWon(r.appliedDeduction));
