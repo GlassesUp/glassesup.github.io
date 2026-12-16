@@ -1318,6 +1318,9 @@ function calcCapitalGains(input) {
     var ad = parseDate(state.acqDate);
     var sd = parseDate(state.saleDate);
     var holdMonths = monthsBetween(ad, sd);
+    var dateError = null;
+    if (!ad || !sd) dateError = 'missing';
+    else if (sd.time < ad.time) dateError = 'reversed';
     var residenceMonths = Math.round(state.resY) * 12 + Math.round(state.resM);
     if (residenceMonths > holdMonths) residenceMonths = holdMonths;
     return {
@@ -1333,7 +1336,8 @@ function calcCapitalGains(input) {
       houseCount: state.houseCount,
       usedDeduction: state.usedDeduction * MAN,
       acquisitionTime: ad ? ad.time : null,
-      saleTime: sd ? sd.time : null
+      saleTime: sd ? sd.time : null,
+      dateError: dateError
     };
   }
 
@@ -1402,6 +1406,24 @@ function calcCapitalGains(input) {
     var input = buildInput();
     var r = calcCapitalGains(input);
     updatePeriodBox(r, input);
+
+    /* 날짜가 비었거나 뒤집힌 경우엔 숫자를 만들지 않는다 */
+    if (input.dateError) {
+      $('resultLabel').textContent = '총 납부 세액 (양도소득세 + 지방소득세)';
+      $('resultAmount').textContent = '—';
+      $('resultSub').innerHTML = input.dateError === 'missing'
+        ? '취득일과 양도일을 입력해 주세요.'
+        : '양도일이 취득일보다 빠릅니다. 날짜를 확인해 주세요.';
+      $('resultPills').innerHTML = '';
+      $('resultRows').innerHTML = '';
+      $('resultExtra').innerHTML = '';
+      $('detailRows').innerHTML = '';
+      $('stickyAmount').textContent = '—';
+      $('stickyLabel').textContent = '날짜를 확인해 주세요';
+      saveState();
+      last = null;
+      return;
+    }
 
     /* 헤드라인 */
     var headlineLabel = '총 납부 세액 (양도소득세 + 지방소득세)';
