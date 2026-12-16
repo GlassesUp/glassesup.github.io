@@ -1345,6 +1345,10 @@ function calcCapitalGains(input) {
     return '<div class="' + cls + '"><dt>' + label + note + '</dt><dd>' + value + '</dd></div>';
   }
 
+  /* 0원에 마이너스를 붙이지 않는다 */
+  function minusMan(v) { return (v > 0 ? '-' : '') + manText(v); }
+  function minusWon(v) { return (v > 0 ? '-' : '') + wonText(v); }
+
   function applyAssetUI() {
     var t = state.type;
     var hint = '';
@@ -1417,7 +1421,7 @@ function calcCapitalGains(input) {
     pills.push('<span class="pill">보유 ' + r.holdText + '</span>');
     if (r.exempt) pills.push('<span class="pill mint">비과세</span>');
     if (r.highPrice) pills.push('<span class="pill">고가주택 안분 ' + (r.highRatio * 100).toFixed(2).replace(/\.?0+$/, '') + '%</span>');
-    if (r.lthdTable) pills.push('<span class="pill mint">장특공제 ' + r.lthdTable + ' ' + r.lthdRate + '%</span>');
+    if (!r.exempt && r.lthdTable && r.lthdRate > 0) pills.push('<span class="pill mint">장특공제 ' + r.lthdTable + ' ' + r.lthdRate + '%</span>');
     if (r.lthdBlocked) pills.push('<span class="pill coral">장특공제 배제</span>');
     if (r.heavy) pills.push('<span class="pill coral">중과 +' + r.heavyExtra + '%p</span>');
     if (r.compared) pills.push('<span class="pill coral">세율 비교 적용</span>');
@@ -1429,28 +1433,28 @@ function calcCapitalGains(input) {
     rows += row('취득가액', manText(r.acquisition));
     rows += row('필요경비', manText(r.expenses));
     rows += row('양도차익', manText(r.gain), { sum: true, neg: r.loss });
-    if (r.highPrice) {
-      rows += row('고가주택 안분 후 과세대상 양도차익', manText(r.taxableGain), {
-        note: '(양도가 − 12억) ÷ 양도가 = ' + (r.highRatio * 100).toFixed(2) + '%'
-      });
-    }
-    if (r.lthdBlocked) {
-      rows += row('장기보유특별공제', '0원', { note: '다주택 중과 대상 — 공제 배제' });
+    if (r.exempt || r.loss) {
+      rows += row('총 납부 세액', wonText(0), { total: true });
     } else {
-      rows += row('장기보유특별공제', '-' + manText(r.lthd), {
-        note: r.lthdTable ? (r.lthdTable + ' ' + r.lthdRate + '% (' + r.holdText + ' 보유' + (r.lthdTable === '표2' ? ' + ' + r.residenceText + ' 거주' : '') + ')') : '보유 3년 미만 — 공제 없음'
-      });
-    }
-    rows += row('양도소득금액', manText(r.incomeAmount), { sum: true });
-    rows += row('기본공제', '-' + manText(r.appliedDeduction), { note: '연 250만 원 한도' });
-    rows += row('과세표준', manText(r.base), { sum: true });
-    if (!r.exempt && !r.loss) {
+      if (r.highPrice) {
+        rows += row('고가주택 안분 후 과세대상 양도차익', manText(r.taxableGain), {
+          note: '(양도가 − 12억) ÷ 양도가 = ' + (r.highRatio * 100).toFixed(2) + '%'
+        });
+      }
+      if (r.lthdBlocked) {
+        rows += row('장기보유특별공제', '0원', { note: '다주택 중과 대상 — 공제 배제' });
+      } else {
+        rows += row('장기보유특별공제', minusMan(r.lthd), {
+          note: r.lthdRate > 0 ? (r.lthdTable + ' ' + r.lthdRate + '% (' + r.holdText + ' 보유' + (r.lthdTable === '표2' ? ' + ' + r.residenceText + ' 거주' : '') + ')') : '보유 3년 미만 — 공제 없음'
+        });
+      }
+      rows += row('양도소득금액', manText(r.incomeAmount), { sum: true });
+      rows += row('기본공제', minusMan(r.appliedDeduction), { note: '연 250만 원 한도' });
+      rows += row('과세표준', manText(r.base), { sum: true });
       rows += row('적용세율', r.applied ? r.applied.label : '—');
       rows += row('양도소득세', wonText(r.tax), { note: '산출세액' });
       rows += row('지방소득세', wonText(r.localTax), { note: '양도소득세의 10%' });
       rows += row('총 납부 세액', wonText(r.total), { total: true });
-    } else {
-      rows += row('총 납부 세액', wonText(0), { total: true });
     }
     $('resultRows').innerHTML = rows;
 
@@ -1505,8 +1509,8 @@ function calcCapitalGains(input) {
     } else {
       d += row('공제율', '보유 3년 미만 — 없음');
     }
-    d += row('장기보유특별공제액', '-' + wonText(r.lthd));
-    d += row('기본공제', '-' + wonText(r.appliedDeduction));
+    d += row('장기보유특별공제액', minusWon(r.lthd));
+    d += row('기본공제', minusWon(r.appliedDeduction));
     d += row('과세표준', wonText(r.base));
     if (r.applied) {
       d += row('적용세율', r.applied.label);
