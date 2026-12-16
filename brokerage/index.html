@@ -1304,10 +1304,10 @@ function calcBrokerageFee(input) {
       var v = parseFloat(el.value);
       if (!isFinite(v) || v < 0) el.value = 0;
     });
-    /* 포커스된 숫자 입력 위로 휠을 굴리면 값이 바뀌어 버리므로, 휠이 오면 포커스를 풀어 페이지가 스크롤되게 한다 */
-    el.addEventListener('wheel', function () {
-      if (document.activeElement === el) el.blur();
-    }, { passive: true });
+    /* 포커스된 숫자 입력 위로 휠을 굴리면 값이 바뀌어 버리므로 기본 동작을 막는다 */
+    el.addEventListener('wheel', function (e) {
+      if (document.activeElement === el) e.preventDefault();
+    }, { passive: false });
   });
 
   $('useRate').addEventListener('change', function (e) {
