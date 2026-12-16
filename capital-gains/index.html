@@ -813,7 +813,7 @@ footer a{color:#7f8aa3}
     </ul>
     <p><b>경과조치</b>는 2026년 5월 9일까지 매매계약을 체결(토지거래허가 신청 포함)하고, 계약일부터 <b>4개월</b>(서울 강남·서초·송파·용산) 또는 <b>6개월</b>(2025년 10월 16일 새로 지정된 조정대상지역) 안에 잔금·등기를 마치면 중과하지 않습니다. 이 계산기의 ‘2026. 5. 9.까지 매매계약 체결’ 스위치가 이 경우입니다.</p>
     <p><b>조정대상지역 현황(2026년 7월 1일 공고)</b> — 서울 25개 자치구 전역과 경기 15곳(수원 장안·팔달·영통, 성남 수정·중원·분당, 안양 동안, 과천, 용인 수지·기흥, 광명, 하남, 의왕, 화성 동탄구, 구리)입니다. 지정은 반기마다 재검토되므로 계약 전 국토교통부 공고를 확인하세요.</p>
-    <p class="hint">2018년 4월 1일 전에 취득한 주택은 중과 가산세율이 2주택 10%p·3주택 20%p로 적용되는 경우가 있어 실제 세액이 이 계산기보다 낮을 수 있습니다. 주택 수 산정에서 빠지는 주택(장기임대주택, 인구감소지역 주택 등)도 별도로 따져야 합니다.</p>
+    <p><b>가산세율은 취득 시기가 아니라 양도 시기로 정해집니다.</b> 2021년 6월 1일 이후 양도분은 2주택 20%p·3주택 30%p이고, 2026년에 파는 주택은 모두 이 세율입니다(2018년 4월 1일~2021년 5월 31일 양도분은 10%p·20%p였습니다). 다만 2009년 3월 16일부터 2012년 12월 31일 사이에 취득한 주택은 법률 제9270호 부칙 제14조에 따라 중과 대신 기본세율이 적용될 수 있다는 기획재정부 해석이 있으니, 해당된다면 세무 상담으로 확인하세요. 주택 수 산정에서 빠지는 주택(장기임대주택, 인구감소지역 주택 등)도 별도로 따져야 합니다.</p>
   </section>
 
   <!-- CONTENT: 비사업용 토지 -->
@@ -883,7 +883,7 @@ footer a{color:#7f8aa3}
     <div class="notice">
       <b>참고용 계산기입니다.</b><br>
       소득세법 제89조·제95조·제103조·제104조와 같은 법 시행령 제154조·제159조의4·제160조, 지방세법 제103조의3에 따른 2026년 양도분 기준입니다.
-      감면·조세특례(조특법), 미등기양도, 공동소유 지분, 주택 수 산정 예외, 2018년 4월 1일 전 취득 주택의 중과 가산 등은 반영하지 않았습니다.
+      감면·조세특례(조특법), 미등기양도, 공동소유 지분, 주택 수 산정 예외는 반영하지 않았습니다.
       실제 신고 전에는 홈택스 모의계산이나 세무 상담으로 확인하세요.
     </div>
   </section>
@@ -1234,7 +1234,6 @@ function calcCapitalGains(input) {
     return t.y + '-' + (t.m < 10 ? '0' : '') + t.m + '-' + (t.d < 10 ? '0' : '') + t.d;
   }
   var PRE_2017 = new Date(2017, 7, 3).getTime();   // 2017.8.3 — 거주요건 적용 기준
-  var PRE_2018 = new Date(2018, 3, 1).getTime();   // 2018.4.1 — 중과 가산세율 기준
 
   /* ---------- 상태 <-> 화면 ---------- */
   var NUM_FIELDS = ['salePrice', 'acquisitionPrice', 'expenses', 'resY', 'resM', 'usedDeduction'];
@@ -1422,7 +1421,6 @@ function calcCapitalGains(input) {
     if (r.lthdBlocked) pills.push('<span class="pill coral">장특공제 배제</span>');
     if (r.heavy) pills.push('<span class="pill coral">중과 +' + r.heavyExtra + '%p</span>');
     if (r.compared) pills.push('<span class="pill coral">세율 비교 적용</span>');
-    if (input.acquisitionTime && input.acquisitionTime < PRE_2018 && r.heavy) pills.push('<span class="pill">2018.4.1 이전 취득</span>');
     $('resultPills').innerHTML = pills.join('');
 
     /* 요약 행 */
@@ -1486,9 +1484,6 @@ function calcCapitalGains(input) {
         + '</div>'
         + '<p class="hint">중과로 <b>' + manText(diff) + '</b> 더 냅니다. 조정대상지역이 아니거나, 2026년 5월 9일까지 매매계약을 체결해 경과조치를 적용받으면 이 금액이 됩니다.</p>';
       extra += cmp2;
-    }
-    if (input.acquisitionTime && input.acquisitionTime < PRE_2018 && r.type === 'house-multi') {
-      extra += '<div class="warn"><b>2018년 4월 1일 전 취득 주택</b>은 중과 가산세율이 2주택 10%p·3주택 20%p로 적용될 수 있습니다. 실제 세액은 이 계산기보다 낮을 수 있으니 세무 상담으로 확인하세요.</div>';
     }
     $('resultExtra').innerHTML = extra;
 
