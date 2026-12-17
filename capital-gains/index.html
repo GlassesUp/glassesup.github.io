@@ -294,6 +294,9 @@ a{color:var(--brand)}
 .opt input:checked + span .o-name{color:var(--brand)}
 .opt input:checked + span .o-rate{background:var(--brand);border-color:var(--brand);color:#fff}
 .opt input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+/* 해외주식 옵션 — 이름과 설명을 두 줄로 */
+.opt .o-text{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.opt .o-text .o-name,.opt .o-text .o-sub{display:block}
 
 /* ---------- result ---------- */
 .result{border:1.5px solid #dfe6fb;background:linear-gradient(180deg,#f8faff,#fff 42%)}
@@ -787,7 +790,7 @@ body.mode-us .re-only{display:none}
       <label class="opt">
         <input type="radio" name="usMethod" id="usm-amount" value="amount" checked>
         <span>
-          <span>
+          <span class="o-text">
             <span class="o-name">매도·매수 금액 입력</span>
             <span class="o-sub">수수료·제세금을 빼서 양도차익을 계산</span>
           </span>
@@ -797,7 +800,7 @@ body.mode-us .re-only{display:none}
       <label class="opt">
         <input type="radio" name="usMethod" id="usm-gain" value="gain">
         <span>
-          <span>
+          <span class="o-text">
             <span class="o-name">순손익(양도차익) 직접 입력</span>
             <span class="o-sub">증권사 양도세 자료의 손익을 그대로</span>
           </span>
@@ -810,7 +813,7 @@ body.mode-us .re-only{display:none}
       <label class="opt">
         <input type="radio" name="usCurrency" id="usc-krw" value="krw" checked>
         <span>
-          <span>
+          <span class="o-text">
             <span class="o-name">원화로 입력</span>
             <span class="o-sub">증권사 결제금액(원)을 그대로</span>
           </span>
@@ -820,7 +823,7 @@ body.mode-us .re-only{display:none}
       <label class="opt">
         <input type="radio" name="usCurrency" id="usc-usd" value="usd">
         <span>
-          <span>
+          <span class="o-text">
             <span class="o-name">달러 + 환율</span>
             <span class="o-sub">매도·매수일 기준환율로 원화 환산</span>
           </span>
