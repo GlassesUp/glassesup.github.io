@@ -789,7 +789,7 @@ body.mode-us .re-only{display:none}
         <span>
           <span>
             <span class="o-name">매도·매수 금액 입력</span>
-            <span class="o-sub">수수로·제세금을 빼서 양도차익을 계산</span>
+            <span class="o-sub">수수료·제세금을 빼서 양도차익을 계산</span>
           </span>
           <span class="o-rate">금액</span>
         </span>
@@ -882,7 +882,7 @@ body.mode-us .re-only{display:none}
       </div>
 
       <div class="field">
-        <div class="field-top"><label for="usFeeKrw">수수로·제세금</label><span class="mini" id="usFeeMan">2만 7,000원</span></div>
+        <div class="field-top"><label for="usFeeKrw">수수료·제세금</label><span class="mini" id="usFeeMan">2만 7,000원</span></div>
         <div class="input-wrap">
           <input id="usFeeKrw" type="number" inputmode="numeric" min="0" step="1" value="27000">
           <span class="unit">원</span>
@@ -890,14 +890,14 @@ body.mode-us .re-only{display:none}
       </div>
 
       <div class="field" id="usFeeUsdWrap" style="display:none">
-        <div class="field-top"><label for="usFeeUsd">수수로·제세금 (달러)</label><span class="mini" id="usFeeUsdMan">$20</span></div>
+        <div class="field-top"><label for="usFeeUsd">수수료·제세금 (달러)</label><span class="mini" id="usFeeUsdMan">$20</span></div>
         <div class="input-wrap">
           <input id="usFeeUsd" type="number" inputmode="decimal" min="0" step="0.01" value="20">
           <span class="unit">$</span>
         </div>
       </div>
 
-      <p class="hint" id="usAmountHint">증권사 거래내역의 <b>결제금액(원화)</b>을 그대로 넣으면 환율을 따로 계산하지 않아도 됩니다. 수수로·제세금은 양도가액에서 빼는 필요경비입니다.</p>
+      <p class="hint" id="usAmountHint">증권사 거래내역의 <b>결제금액(원화)</b>을 그대로 넣으면 환율을 따로 계산하지 않아도 됩니다. 수수료·제세금은 양도가액에서 빼는 필요경비입니다.</p>
     </div>
 
     <!-- 순손익 직접 입력 -->
@@ -909,7 +909,7 @@ body.mode-us .re-only{display:none}
           <span class="unit">원</span>
         </div>
       </div>
-      <p class="hint">증권사가 발급한 <b>양도소득금액 계산보조자료</b>의 손익(수수로 차감 후)을 그대로 넣으세요. 손실이면 마이너스(-)로 넣습니다.</p>
+      <p class="hint">증권사가 발급한 <b>양도소득금액 계산보조자료</b>의 손익(수수료 차감 후)을 그대로 넣으세요. 손실이면 마이너스(-)로 넣습니다.</p>
     </div>
   </section>
 
@@ -975,7 +975,7 @@ body.mode-us .re-only{display:none}
     <h2>해외주식 양도소득세 계산은 다섯 단계</h2>
     <p>해외주식은 보유기간과 상관없이, 산 금액과 판 금액의 차이에 <b>20%</b>를 곱해 계산합니다. 장기보유특별공제나 누진세율은 적용되지 않습니다.</p>
     <ol>
-      <li><b>양도차익</b> = 매도금액 − 매수금액 − 수수로·제세금(필요경비)</li>
+      <li><b>양도차익</b> = 매도금액 − 매수금액 − 수수료·제세금(필요경비)</li>
       <li><b>손익통산</b> = 같은 해 모든 해외주식의 양도차익과 양도차손을 합산</li>
       <li><b>기본공제</b> = 연 250만 원 (국내 과세대상 주식과 합쳐 1회, 부동산과는 별개)</li>
       <li><b>과세표준</b> = 연간 합산 양도소득금액 − 기본공제</li>
@@ -1000,7 +1000,7 @@ body.mode-us .re-only{display:none}
         </tbody>
       </table>
     </div>
-    <p class="hint">수수로·환율 효과는 빼고 순양도차익만 본 금액입니다. 같은 종목을 여러 번 샀다면 증권사가 적용한 취득단가(이동평균법·선입선출법)에 따라 차익이 달라질 수 있습니다.</p>
+    <p class="hint">수수료·환율 효과는 빼고 순양도차익만 본 금액입니다. 같은 종목을 여러 번 샀다면 증권사가 적용한 취득단가(이동평균법·선입선출법)에 따라 차익이 달라질 수 있습니다.</p>
   </section>
 
   <section class="card doc">
@@ -1020,7 +1020,7 @@ body.mode-us .re-only{display:none}
     <p>한 해 동안 A종목에서 1,200만 원 이익, B종목에서 500만 원 손실이 났다면 두 금액을 합쳐 <b>700만 원</b>에 대해서만 세금을 냅니다. 과세표준은 450만 원, 세액은 99만 원입니다. 이익 종목만 따로 계산하면 209만 원이므로 <b>110만 원</b> 차이입니다.</p>
     <ul>
       <li><b>통산되는 것</b> — 같은 해 해외주식끼리, 국내 대주주 상장주식·비상장주식(과세대상)과도 통산됩니다.</li>
-      <li><b>통산되지 않는 것</b> — 부동산 양도손익, 국내 상장주식을 소액주주로 장내에서 판 손실(에초에 과세 대상이 아님), 해외 선물·옵션(파생상품) 손익, 배당·이자.</li>
+      <li><b>통산되지 않는 것</b> — 부동산 양도손익, 국내 상장주식을 소액주주로 장내에서 판 손실(애초에 과세 대상이 아님), 해외 선물·옵션(파생상품) 손익, 배당·이자.</li>
       <li><b>이월되지 않음</b> — 통산하고 남은 손실은 다음 해로 넘어가지 않습니다. 연말 손실 종목을 정리할 때는 <b>결제일이 그해 안에 끝나는지</b> 확인하세요.</li>
     </ul>
     <p>기본공제 250만 원은 <b>사람 1명당 1년에 한 번</b>입니다. 배우자 명의 계좌가 따로 있으라면 그 사람의 250만 원이 별도로 생깁니다. 부동산 기본공제 250만 원과는 소득 구분이 달라 각각 받습니다.</p>
@@ -1074,7 +1074,7 @@ body.mode-us .re-only{display:none}
   <section class="card">
     <div class="notice">
       <b>참고용 계산기입니다.</b><br>
-      소득세법 제94조 제1항 제3호 다목·제102조·제103조 제1항 제2호·제104조 제1항 제12호·제105조·제110조·제118조의4, 같은 법 시행령 제178조의5·제162조 제5항와 지방세법 제103조의3에 따른 2026년 양도분 기준입니다.
+      소득세법 제94조 제1항 제3호 다목·제102조·제103조 제1항 제2호·제104조 제1항 제12호·제105조·제110조·제118조의4, 같은 법 시행령 제178조의5·제162조 제5항과 지방세법 제103조의3에 따른 2026년 양도분 기준입니다.
       외국납부세액공제, 중소기업 주식 10% 세율, 증여 이월과세, 비거주자·5년 미만 거주자, 해외 ETF·DR의 소득 구분은 반영하지 않았습니다.
       실제 신고 전에는 홈택스 모의계산이나 세무 상담으로 확인하세요.
     </div>
@@ -1272,7 +1272,7 @@ body.mode-us .re-only{display:none}
 
   </div><!-- /pane-re-doc -->
 
-  <section class="card">
+  <section class="card re-only">
     <div class="notice">
       <b>참고용 계산기입니다.</b><br>
       소득세법 제89조·제95조·제103조·제104조와 같은 법 시행령 제154조·제159조의4·제160조, 지방세법 제103조의3에 따른 2026년 양도분 기준입니다.
